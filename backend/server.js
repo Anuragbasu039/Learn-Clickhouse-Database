@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 🔐 ClickHouse Cloud connection
+// ClickHouse Cloud connection
 const client = createClient({
     url: 'https://k08c51qn71.asia-southeast1.gcp.clickhouse.cloud:8443',
     username: 'default',
@@ -60,15 +60,15 @@ app.get('/messages', async (req, res) => {
 
         const json = await result.json();
 
-        // ✅ IMPORTANT
+        //  IMPORTANT
         res.json(json.data);
     } catch (err) {
-        console.error('❌ /messages error:', err);
+        console.error(' /messages error:', err);
         res.status(500).json({ error: 'Failed to fetch messages' });
     }
 });
 
 // Start server
 app.listen(3000, () => {
-    console.log('✅ Backend running on http://localhost:3000');
+    console.log(' Backend running on http://localhost:3000');
 });
